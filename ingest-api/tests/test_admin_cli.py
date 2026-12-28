@@ -75,7 +75,7 @@ def test_bootstrap_command_creates_roles_and_schema(cli_env):
     with psycopg.connect(cli_env) as conn:
         roles = {r[0] for r in conn.execute("SELECT rolname FROM pg_roles")}
         assert {"ingest", "usage_owner", "bank_reader", "sms_owner"} <= roles
-        assert conn.execute("SELECT count(*) FROM store.sources").fetchone()[0] == 4
+        assert conn.execute("SELECT count(*) FROM store.sources").fetchone()[0] == 5
     again = runner.invoke(app, ["bootstrap"])
     assert again.exit_code == 0
     assert "none pending" in again.stderr

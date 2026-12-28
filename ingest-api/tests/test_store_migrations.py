@@ -19,6 +19,8 @@ PASSWORDS = {
     "EMAIL_OWNER_PASSWORD": "pw-email-owner",
     "EMAIL_READER_PASSWORD": "pw-email-reader",
     "SMS_OWNER_PASSWORD": "pw-" + "sms-owner",
+    "NUTRITION_OWNER_PASSWORD": "pw-" + "nutrition-owner",
+    "NUTRITION_READER_PASSWORD": "pw-" + "nutrition-reader",
     "SMS_READER_PASSWORD": "pw-" + "sms-reader",
 }
 
@@ -60,7 +62,7 @@ def test_ensure_roles_creates_schema_and_grants(test_dsn):
 
     with psycopg.connect(test_dsn) as conn:
         names = {r[0] for r in conn.execute("SELECT name FROM store.sources")}
-        assert {"usage", "bank", "email", "sms"} <= names
+        assert {"usage", "bank", "email", "sms", "nutrition"} <= names
         assert conn.execute("SELECT 1 FROM pg_namespace WHERE nspname = 'bank'").fetchone()
 
 
