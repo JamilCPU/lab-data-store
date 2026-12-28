@@ -48,6 +48,8 @@ ROLE_PASSWORDS = {
     "EMAIL_OWNER_PASSWORD": "pw-email-owner",
     "EMAIL_READER_PASSWORD": "pw-email-reader",
     "SMS_OWNER_PASSWORD": "pw-" + "sms-owner",
+    "NUTRITION_OWNER_PASSWORD": "pw-" + "nutrition-owner",
+    "NUTRITION_READER_PASSWORD": "pw-" + "nutrition-reader",
     "SMS_READER_PASSWORD": "pw-" + "sms-reader",
 }
 EXAMPLE_SOURCES = Path(__file__).parent.parent / "config" / "sources.example.yaml"

@@ -27,3 +27,14 @@ sources:
     schema: email
   sms:
     schema: sms
+  nutrition:
+    schema: nutrition
+    table: events
+    columns:
+      device: text
+      entry_key: text
+      revision: int
+      payload: jsonb
+    required: [device, entry_key, revision, payload]
+    conflict_key: [entry_key, revision]
+    on_conflict: nothing
